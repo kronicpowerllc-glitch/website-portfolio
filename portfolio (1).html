@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mc Cathy JnBaptiste | AI Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f2542;
+    --navy-mid: #1b3a6b;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --offwhite: #f8f7f4;
+    --gray-light: #eef0f5;
+    --gray-mid: #8a9ab5;
+    --dark: #0a1628;
+    --text: #1e2d45;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,37,66,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: #fff; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--gray-mid); text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--navy) 55%, #1a3a6e 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(37,99,235,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 20% 70%, rgba(201,168,76,0.1) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--blue) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 860px; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 20px; border-radius: 100px; margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: #fff; line-height: 1.08; font-weight: 900;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    margin-top: 24px; color: var(--gray-mid);
+    font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300; line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-top: 36px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .tag {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    color: #c8d5ea; font-size: 0.82rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 100px; letter-spacing: 0.03em;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; justify-content: center; margin-top: 44px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    padding: 14px 32px; border-radius: 8px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--gold-light);
+    padding: 14px 32px; border-radius: 8px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem;
+    border: 1px solid rgba(201,168,76,0.5); cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex; justify-content: center; gap: 0;
+  }
+  .stat {
+    padding: 28px 56px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--gray-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--navy); font-weight: 900; line-height: 1.15;
+  }
+  .section-title em { color: var(--blue); font-style: normal; }
+  .section-desc {
+    margin-top: 16px; color: #4a5f7a; font-size: 1.05rem;
+    line-height: 1.75; max-width: 620px;
+  }
+  .divider { width: 56px; height: 3px; background: var(--gold); border-radius: 2px; margin: 20px 0; }
+
+  /* ── PORTFOLIO GRID ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px; margin-top: 56px;
+  }
+  .portfolio-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e4e9f2;
+    box-shadow: 0 2px 16px rgba(15,37,66,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(15,37,66,0.14);
+  }
+  .card-thumb {
+    height: 210px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .card-thumb-video { background: linear-gradient(135deg, #0f2542, #1b3a6b); }
+  .card-thumb-slides { background: linear-gradient(135deg, #1a3a2a, #2d6a4f); }
+  .card-thumb-cards { background: linear-gradient(135deg, #2c1654, #5b2d8e); }
+  .card-thumb-brochure { background: linear-gradient(135deg, #7b2d00, #c44d00); }
+
+  .thumb-icon {
+    font-size: 4rem; opacity: 0.9;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+  .thumb-badge {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px;
+  }
+  .card-body { padding: 24px 26px 28px; }
+  .card-tool {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--navy); line-height: 1.3;
+  }
+  .card-desc {
+    margin-top: 10px; color: #5a6f8a; font-size: 0.9rem; line-height: 1.65;
+  }
+  .card-footer {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--gray-light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .card-tag {
+    background: var(--gray-light); color: #5a6f8a;
+    font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 100px;
+  }
+  .upload-note {
+    font-size: 0.78rem; color: var(--gray-mid);
+    font-style: italic; display: flex; align-items: center; gap: 6px;
+  }
+  .upload-note::before { content: '📎'; font-style: normal; }
+
+  /* ── SKILLS SECTION ── */
+  .skills-section { background: var(--navy); }
+  .skills-section .section-title { color: #fff; }
+  .skills-section .section-desc { color: var(--gray-mid); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; margin-top: 52px;
+  }
+  .skill-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 24px 22px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover {
+    background: rgba(37,99,235,0.12);
+    border-color: rgba(37,99,235,0.4);
+  }
+  .skill-icon { font-size: 2rem; margin-bottom: 14px; }
+  .skill-name { color: #fff; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+  .skill-tools { color: var(--gray-mid); font-size: 0.82rem; line-height: 1.55; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center; margin-top: 56px;
+  }
+  .about-highlight {
+    background: var(--navy);
+    border-radius: 20px; padding: 40px;
+    border-left: 4px solid var(--gold);
+  }
+  .about-highlight p {
+    color: #c8d5ea; font-size: 1.05rem; line-height: 1.8;
+    font-style: italic;
+  }
+  .about-highlight .highlight-name {
+    margin-top: 20px; color: var(--gold); font-weight: 600;
+    font-size: 0.88rem; letter-spacing: 0.06em;
+  }
+  .about-points { display: flex; flex-direction: column; gap: 20px; }
+  .about-point { display: flex; gap: 16px; align-items: flex-start; }
+  .about-point-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .about-point-text strong { display: block; color: var(--navy); font-weight: 600; margin-bottom: 3px; }
+  .about-point-text span { color: #5a6f8a; font-size: 0.9rem; line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--gray-light); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 56px; margin-top: 56px; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    background: #fff; border-radius: 12px; padding: 18px 22px;
+    border: 1px solid #dce3ef;
+  }
+  .contact-item-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 0.75rem; color: var(--gray-mid); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-item-value { font-weight: 600; color: var(--navy); font-size: 0.95rem; margin-top: 2px; }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.8rem; font-weight: 600; color: #4a5f7a; letter-spacing: 0.05em; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 12px 16px;
+    border: 1.5px solid #dce3ef; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text);
+    background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none; resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  .form-group textarea { height: 110px; }
+  .btn-submit {
+    background: var(--navy); color: #fff;
+    padding: 14px 28px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; gap: 8px; justify-content: center;
+  }
+  .btn-submit:hover { background: var(--blue); transform: translateY(-1px); }
+  .form-success {
+    display: none; text-align: center; padding: 24px;
+    background: #ecfdf5; border: 1px solid #6ee7b7;
+    border-radius: 12px; color: #065f46; font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 36px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: #fff; font-size: 1.05rem; font-weight: 700;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { color: var(--gray-mid); font-size: 0.82rem; }
+  .footer-note { color: var(--gray-mid); font-size: 0.8rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { padding: 20px 28px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mc Cathy <span>JnBaptiste</span></div>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for Remote Work · Freelance &amp; Full-Time</div>
+    <h1>AI Creative &amp;<br/><em>Content Specialist</em></h1>
+    <p class="hero-sub">
+      Prompt engineering, AI video ads, graphic design &amp; no-code app development —<br/>
+      helping businesses harness AI to produce faster, smarter content.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Claude AI</span>
+      <span class="tag">ChatGPT</span>
+      <span class="tag">Gemini</span>
+      <span class="tag">HeyGen</span>
+      <span class="tag">Canva AI</span>
+      <span class="tag">Manus</span>
+      <span class="tag">Lovable</span>
+      <span class="tag">Prompt Engineering</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Hire Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">Months of Practice</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Hours Per Week</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">8+</div>
+    <div class="stat-label">AI Tools Mastered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Years of Project Management</div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">My Work</div>
+      <h2 class="section-title">AI-Powered <em>Portfolio</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Each piece below was created using AI tools — from video ads and graphic design assets to safety presentations. Click any button to view the work directly.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- SHORT VIDEO AD -->
+      <div class="portfolio-card reveal">
+        <div class="card-thumb card-thumb-video">
+          <div class="thumb-icon">🎬</div>
+          <span class="thumb-badge">AI Video</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tool">HeyGen</div>
+          <div class="card-title">Short AI Video Ad (8 sec)</div>
+          <p class="card-desc">A punchy 8-second AI-generated video ad — scripted, produced, and delivered with HeyGen. Compact, high-impact format ideal for social media and digital campaigns.</p>
+          <div class="card-footer">
+            <div class="card-tags">
+              <span class="card-tag">Video Ads</span>
+              <span class="card-tag">Short-Form</span>
+              <span class="card-tag">Social Media</span>
+            </div>
+            <a href="https://drive.google.com/file/d/10_9ip-bqMYvwD2X6_2oIQ0E_2Ox1n_zr/view?usp=drive_link" target="_blank" style="background:var(--blue);color:#fff;padding:7px 16px;border-radius:7px;text-decoration:none;font-size:0.8rem;font-weight:600;white-space:nowrap;">▶ Watch Ad</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVATAR AD -->
+      <div class="portfolio-card reveal">
+        <div class="card-thumb card-thumb-video" style="background:linear-gradient(135deg,#1a2a5e,#3a1a6e);">
+          <div class="thumb-icon">🤖</div>
+          <span class="thumb-badge">AI Avatar</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tool">HeyGen</div>
+          <div class="card-title">AI Avatar Spokesperson Ad</div>
+          <p class="card-desc">A professional AI-generated video ad featuring a full spokesperson avatar — scripted, produced, and delivered entirely with HeyGen. Ideal for brands, product launches, and marketing campaigns.</p>
+          <div class="card-footer">
+            <div class="card-tags">
+              <span class="card-tag">AI Avatar</span>
+              <span class="card-tag">Spokesperson</span>
+              <span class="card-tag">Marketing</span>
+            </div>
+            <a href="https://drive.google.com/file/d/10tF6lK5u7HuQvpB-fCxBBL1zf7bnYBIK/view?usp=drive_link" target="_blank" style="background:var(--blue);color:#fff;padding:7px 16px;border-radius:7px;text-decoration:none;font-size:0.8rem;font-weight:600;white-space:nowrap;">▶ Watch Ad</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAFETY SLIDES -->
+      <div class="portfolio-card reveal">
+        <div class="card-thumb card-thumb-slides">
+          <div class="thumb-icon">🏗️</div>
+          <span class="thumb-badge">Coming Soon</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tool">AI-Assisted Design</div>
+          <div class="card-title">Construction Safety Presentation</div>
+          <p class="card-desc">A polished, professional slide deck covering construction site safety protocols — designed and structured using AI tools. Demonstrates the power of AI in technical and compliance communication.</p>
+          <div class="card-footer">
+            <div class="card-tags">
+              <span class="card-tag">Presentations</span>
+              <span class="card-tag">Safety</span>
+              <span class="card-tag">Technical</span>
+            </div>
+            <span style="font-size:0.78rem;color:var(--gray-mid);font-style:italic;">🔜 Uploading soon</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUSINESS CARDS -->
+      <div class="portfolio-card reveal">
+        <div class="card-thumb card-thumb-cards">
+          <div class="thumb-icon">🪪</div>
+          <span class="thumb-badge">Canva AI</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tool">Canva AI</div>
+          <div class="card-title">Professional Business Cards</div>
+          <p class="card-desc">Custom-designed business cards created with Canva AI — featuring branded typography, color palettes, and layout composition that communicate professionalism at first glance.</p>
+          <div class="card-footer">
+            <div class="card-tags">
+              <span class="card-tag">Graphic Design</span>
+              <span class="card-tag">Branding</span>
+              <span class="card-tag">Print</span>
+            </div>
+            <a href="https://drive.google.com/file/d/1zcl_mYh3o2U3u0cganz4zq3t2-SnlwC4/view?usp=drive_link" target="_blank" style="background:var(--blue);color:#fff;padding:7px 16px;border-radius:7px;text-decoration:none;font-size:0.8rem;font-weight:600;white-space:nowrap;">🖼 View Design</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BROCHURE -->
+      <div class="portfolio-card reveal">
+        <div class="card-thumb card-thumb-brochure">
+          <div class="thumb-icon">📄</div>
+          <span class="thumb-badge">Canva AI</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tool">Canva AI</div>
+          <div class="card-title">Marketing Brochure</div>
+          <p class="card-desc">A visually compelling brochure designed with Canva AI — combining AI-generated copy, layout intelligence, and branded design elements to produce a client-ready marketing asset.</p>
+          <div class="card-footer">
+            <div class="card-tags">
+              <span class="card-tag">Marketing</span>
+              <span class="card-tag">Layout Design</span>
+              <span class="card-tag">Print</span>
+            </div>
+            <a href="https://drive.google.com/file/d/14xW9arpWrCMbTxkRTaOtdS7ZJNyuhLsT/view?usp=drive_link" target="_blank" style="background:var(--blue);color:#fff;padding:7px 16px;border-radius:7px;text-decoration:none;font-size:0.8rem;font-weight:600;white-space:nowrap;">📄 View Brochure</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label" style="color: var(--gold);">Capabilities</div>
+      <h2 class="section-title" style="color:#fff;">Tools &amp; <em style="color:var(--blue-light)">Expertise</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">A full-stack AI creative toolkit — from writing and research to design, video, and app development.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">AI Writing & Research</div>
+        <div class="skill-tools">Claude AI · ChatGPT · Google Gemini</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Graphic Design</div>
+        <div class="skill-tools">Canva AI · Branded templates · Social media · Print assets</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">AI Video Production</div>
+        <div class="skill-tools">HeyGen · Avatar videos · Ad scripts · Spokesperson content</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">No-Code App Development</div>
+        <div class="skill-tools">Manus AI · Lovable · AI-powered app building</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🧠</div>
+        <div class="skill-name">Prompt Engineering</div>
+        <div class="skill-tools">Advanced prompting · Iterative refinement · Multi-LLM workflows</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📋</div>
+        <div class="skill-name">Project Management</div>
+        <div class="skill-tools">20+ yrs construction PM · Contracts · Estimating · Team leadership</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Background</div>
+      <h2 class="section-title">Built Different.<br/><em>Wired for AI.</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-highlight reveal">
+        <p>"I spent over 20 years building structures from the ground up — managing crews, contracts, timelines, and client expectations. Now I'm applying that same discipline and precision to the world of AI. Every tool I've learned, every prompt I've crafted, every video and design I've produced has been with one goal: to create real value for real people."</p>
+        <div class="highlight-name">— Mc Cathy JnBaptiste · Brooklyn, NY</div>
+      </div>
+      <div class="about-points reveal">
+        <div class="about-point">
+          <div class="about-point-icon">🏗️</div>
+          <div class="about-point-text">
+            <strong>Construction Background</strong>
+            <span>Foreman, project builder, certified in contract management & cost estimation — skills that make me a structured, reliable AI collaborator.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">🤖</div>
+          <div class="about-point-text">
+            <strong>Dedicated AI Learner</strong>
+            <span>10+ hours per week for 6+ months across 8+ platforms — not a hobbyist, a practitioner committed to mastery.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">🌍</div>
+          <div class="about-point-text">
+            <strong>Remote-Ready</strong>
+            <span>Based in Brooklyn, NY. Open to freelance contracts, part-time, and full-time remote positions globally.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">⚡</div>
+          <div class="about-point-text">
+            <strong>Fast Turnaround</strong>
+            <span>AI tools dramatically accelerate my output — what takes others days, I can deliver in hours without sacrificing quality.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Let's Work Together</div>
+      <h2 class="section-title">Get In <em>Touch</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Ready to hire or collaborate? Reach out via the form or contact details below. I respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Brooklyn, NY 11238 · Remote Worldwide</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">thehgbpodcast@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">718-406-6803</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">Availability</div>
+            <div class="contact-item-value">Freelance · Part-Time · Full-Time Remote</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Jane Smith" required/>
+            </div>
+            <div class="form-group">
+              <label>Your Email</label>
+              <input type="email" placeholder="jane@company.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select>
+              <option>Freelance Project Inquiry</option>
+              <option>Full-Time Job Offer</option>
+              <option>Part-Time Remote Role</option>
+              <option>Collaboration Opportunity</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me about the project or role you have in mind..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span>Send Message</span>
+            <span>→</span>
+          </button>
+          <div class="form-success" id="formSuccess">
+            ✅ Message sent! I'll get back to you within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mc Cathy <span>JnBaptiste</span></div>
+  <div class="footer-copy">© 2025 Mc Cathy JnBaptiste · All Rights Reserved</div>
+  <div class="footer-note">AI Creative Specialist · Brooklyn, NY</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit demo
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+    setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 5000);
+  });
+</script>
+</body>
+</html>
